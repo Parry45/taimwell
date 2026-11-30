@@ -90,13 +90,17 @@ export default function Review() {
       <Steps n={step} />
       {step === 1 && (
         <>
-          <Head over={`Step 1 of 4 · week of ${range}`} title={dueInWeek.length ? `You kept ${r.kept.length} of ${Math.max(r.kept.length, dueInWeek.length)} promises` : `You kept ${r.kept.length} promise${r.kept.length === 1 ? '' : 's'}`} />
+          <Head
+            over={`Step 1 of 4 · week of ${range}`}
+            title={!r.kept.length && !dueInWeek.length ? 'A quiet week' : dueInWeek.length ? `You kept ${r.kept.length} of ${Math.max(r.kept.length, dueInWeek.length)} promises` : `You kept ${r.kept.length} promise${r.kept.length === 1 ? '' : 's'}`}
+            sub={!r.kept.length && !dueInWeek.length ? 'Nothing was due. Next week starts fresh.' : undefined}
+          />
           <div className="hero bg-lime col gap-4">
             <span className="bubble" style={{ width: 150, height: 150, right: -40, top: -50 }} />
             <span className="display-xl" style={{ fontSize: 52 }}>
-              {r.onTimePct}%
+              {r.kept.length ? `${r.onTimePct}%` : '–'}
             </span>
-            <span>on time{r.kept.length >= 3 && r.onTimePct >= 80 ? ' · a strong week' : ''}</span>
+            <span>{r.kept.length ? 'on time' : 'nothing to score yet'}{r.kept.length >= 3 && r.onTimePct >= 80 ? ' · a strong week' : ''}</span>
           </div>
           <div className="row gap-8">
             <div className="stat">

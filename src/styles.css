@@ -290,3 +290,4 @@ textarea.input { resize: none; min-height: 110px; line-height: 1.5; }
 .weekbars .wb span.b { width: 22px; border-radius: 8px; min-height: 6px; }
 .timeline-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; width: 100%; text-align: left; }
 .timeline-row + .timeline-row { border-top: 1px solid var(--border); }
+.page.violet .quiet { color: #fff; }

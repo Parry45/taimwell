@@ -19,7 +19,7 @@ export default function Week() {
     const inDay = (iso?: string | null) => !!iso && new Date(iso) >= d && new Date(iso) < next;
     const load = t.commitments.reduce((a, c) => {
       if (c.status === 'open' && (inDay(c.slot?.start) || (!c.slot && inDay(c.due)))) return a + remaining(c, ctx.factor);
-      if (c.status === 'done' && inDay(c.doneAt)) return a + (c.actualMin || 0);
+      if (c.status === 'done' && inDay(c.doneAt)) return a + (c.actualMin || c.estimateMin);
       return a;
     }, 0);
     const free = freeBetween(ctx, d, next);

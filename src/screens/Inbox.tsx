@@ -4,39 +4,48 @@ import { saveCommitment, useTaim } from '../lib/hooks';
 import { adjusted, findSlot } from '../lib/capacity';
 import type { Commitment, Source } from '../lib/types';
 import { fmtDur } from '../lib/time';
-import { HatChip, SOURCE_EMOJI, SOURCE_LABEL, Sticker, TabBar, useToast } from '../components/ui';
+import { HatMeta, Icon, Meta, Round, SOURCE_LABEL, SourceTile, TabBar, useToast } from '../components/ui';
 
-function SwipeCard({ children, onRight, onLeft, onTap }: { children: ReactNode; onRight: () => void; onLeft: () => void; onTap: () => void }) {
+function ago(iso: string): string {
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
+  if (m < 60) return `${Math.max(1, m)}m`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h`;
+  return `${Math.round(h / 24)}d`;
+}
+
+function SwipeCard({ children, onRight, onLeft }: { children: ReactNode; onRight: () => void; onLeft: () => void }) {
   const [dx, setDx] = useState(0);
   const [drag, setDrag] = useState(false);
   const start = useRef<{ x: number; y: number } | null>(null);
-  const moved = useRef(false);
   return (
     <div className="swipe">
       <div className="under" style={{ background: dx >= 0 ? 'var(--ok)' : 'var(--risk)' }}>
-        <span>✓ Commit</span>
-        <span>Decline ✕</span>
+        <span className="row gap-4">
+          <Icon name="check" size={18} stroke={2.4} /> Commit
+        </span>
+        <span className="row gap-4">
+          Decline <Icon name="x" size={18} stroke={2.4} />
+        </span>
       </div>
       <div
         className={`front ${drag ? 'dragging' : ''}`}
         style={{ transform: `translateX(${dx}px) rotate(${dx / 60}deg)` }}
         onPointerDown={(e) => {
+          if ((e.target as HTMLElement).closest('button')) return;
           start.current = { x: e.clientX, y: e.clientY };
-          moved.current = false;
           setDrag(true);
         }}
         onPointerMove={(e) => {
           if (!start.current) return;
-          const x = e.clientX - start.current.x;
-          if (Math.abs(x) > 6) moved.current = true;
-          setDx(x);
+          setDx(e.clientX - start.current.x);
         }}
         onPointerUp={() => {
           setDrag(false);
+          if (!start.current) return;
           start.current = null;
           if (dx > 90) onRight();
           else if (dx < -90) onLeft();
-          else if (!moved.current) onTap();
           setDx(0);
         }}
         onPointerCancel={() => {
@@ -59,7 +68,7 @@ export default function Inbox() {
   const items = t.commitments.filter((c) => c.status === 'inbox').sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const sources = [...new Set(items.map((c) => c.source))];
   const shown = items.filter((c) => filter === 'all' || c.source === filter);
-  const minutes = Math.max(1, Math.round((items.length * 15) / 60));
+  const minutes = Math.max(1, Math.ceil(items.length / 4));
 
   async function commit(c: Commitment) {
     if (!c.hatId) {
@@ -72,11 +81,11 @@ export default function Inbox() {
       committedAt: new Date().toISOString(),
       slot: slot && !slot.partial ? { start: slot.start.toISOString(), end: slot.end.toISOString() } : null
     });
-    toast('Committed ✓');
+    toast(`Committed “${c.title}”`, { action: { label: 'Undo', run: () => void saveCommitment(c, { status: 'inbox', slot: null }) } });
   }
   async function decline(c: Commitment) {
     await saveCommitment(c, { status: 'dropped' });
-    toast('Declined — not your promise');
+    toast(`Declined “${c.title}”`, { icon: 'x', action: { label: 'Undo', run: () => void saveCommitment(c, { status: 'inbox' }) } });
   }
 
   return (
@@ -84,49 +93,62 @@ export default function Inbox() {
       <div className="row between">
         <div className="row gap-8">
           <h1 className="display">Inbox</h1>
-          <span className="pill on">{items.length}</span>
+          {items.length > 0 && <span className="pill on">{items.length}</span>}
         </div>
-        {items.length > 0 && <span className="pill bg-lime-soft">⏱️ ~{minutes} min to zero</span>}
+        {items.length > 0 && (
+          <span className="pill lime-soft">
+            <Icon name="clock" size={13} /> ~{minutes} min to zero
+          </span>
+        )}
       </div>
       {items.length > 0 && (
         <div className="scroll-x">
-          <button className={`pill ${filter === 'all' ? 'on' : 'bg-surface'}`} onClick={() => setFilter('all')}>
+          <button className={`pill ${filter === 'all' ? 'on' : 'white'}`} onClick={() => setFilter('all')}>
             All
           </button>
           {sources.map((s) => (
-            <button key={s} className={`pill ${filter === s ? 'on' : 'bg-surface'}`} onClick={() => setFilter(s)}>
-              {SOURCE_LABEL[s]} {items.filter((c) => c.source === s).length}
+            <button key={s} className={`pill ${filter === s ? 'on' : 'white'}`} onClick={() => setFilter(s)}>
+              {SOURCE_LABEL[s]}
             </button>
           ))}
         </div>
       )}
-      {shown.length === 0 && (
-        <div className="empty">
-          <div style={{ fontSize: 48 }}>🎉</div>
-          <div className="heading">Inbox zero</div>
-          <div className="small">Nothing waiting. Captured promises land here until you decide.</div>
+      {items.length === 0 && (
+        <div className="empty" style={{ marginTop: 80 }}>
+          <Round icon="inbox" size={96} />
+          <span className="display c-ink">Inbox zero.</span>
+          <span style={{ maxWidth: 280 }}>Nothing waiting. New captures land here until you decide.</span>
         </div>
       )}
       {shown.map((c) => {
         const hat = t.hatById(c.hatId);
-        const [e, col] = SOURCE_EMOJI[c.source] || SOURCE_EMOJI.manual;
         return (
-          <SwipeCard key={c.id} onRight={() => commit(c)} onLeft={() => decline(c)} onTap={() => nav(`/capture?id=${c.id}`)}>
-            <div className="card tight row" style={{ flexDirection: 'row', gap: 12 }}>
-              <Sticker emoji={e} color={col} />
-              <div className="col fill" style={{ gap: 6 }}>
+          <SwipeCard key={c.id} onRight={() => commit(c)} onLeft={() => decline(c)}>
+            <div className="card row gap-12" style={{ flexDirection: 'row', padding: '12px 14px' }}>
+              <SourceTile source={c.source} />
+              <button className="col gap-4 fill" onClick={() => nav(`/capture?id=${c.id}`)}>
                 <span className="strong">{c.title}</span>
-                <span className="row gap-8">
-                  <HatChip hat={hat} label={hat ? hat.name : 'Pick a hat'} />
-                  {c.forWhom && <span className="small muted ellipsis">for {c.forWhom}</span>}
+                <span className="small muted ellipsis">
+                  {[c.forWhom, SOURCE_LABEL[c.source], ago(c.createdAt)].filter(Boolean).join(' · ')}
                 </span>
+                <span className="metas">
+                  {hat ? <HatMeta hat={hat} /> : <Meta icon="tag">Pick a hat</Meta>}
+                  <Meta icon="clock">{fmtDur(adjusted(c, t.ctx.factor))}</Meta>
+                </span>
+              </button>
+              <div className="col gap-8">
+                <button className="round" style={{ width: 34, height: 34, background: 'var(--mark)', color: '#fff' }} aria-label="Commit" onClick={() => commit(c)}>
+                  <Icon name="check" size={16} stroke={2.4} />
+                </button>
+                <button className="round" style={{ width: 34, height: 34, boxShadow: 'inset 0 0 0 1px var(--border)', color: 'var(--text2)' }} aria-label="Decline" onClick={() => decline(c)}>
+                  <Icon name="x" size={16} />
+                </button>
               </div>
-              <span className="mono muted">{fmtDur(adjusted(c, t.ctx.factor))}</span>
             </div>
           </SwipeCard>
         );
       })}
-      {shown.length > 0 && <div className="small faint" style={{ textAlign: 'center' }}>Swipe → commit · ← decline · tap for more</div>}
+      {shown.length > 0 && <div className="small faint tc">Swipe right to commit · left to decline · tap to edit</div>}
       <TabBar />
     </div>
   );

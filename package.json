@@ -1,9 +1,9 @@
 {
   "name": "taimwell",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.5.0",
   "type": "module",
-  "description": "Taimwell — give what matters your time. A personal time & commitment PWA.",
+  "description": "Taimwell — give what matters your time. A time & commitment PWA for anyone juggling more than one thing.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

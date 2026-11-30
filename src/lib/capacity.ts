@@ -449,10 +449,10 @@ export function review(ctx: Ctx): ReviewData {
 }
 
 export const REASON_LABEL: Record<SlipReason, string> = {
-  underestimated: '🐢 Underestimated',
-  interrupted: '⚡ Interrupted',
-  never_captured: '🫥 Never captured',
-  too_much: '🧱 Too much on'
+  underestimated: 'Underestimated',
+  interrupted: 'Interrupted',
+  never_captured: 'Never captured',
+  too_much: 'Too much on'
 };
 
 export function experimentFor(reason: SlipReason | null, ctx: Ctx): string | null {
@@ -466,7 +466,7 @@ export function experimentFor(reason: SlipReason | null, ctx: Ctx): string | nul
     const hat = ctx.hats.find((h) => h.id === top?.[0]);
     return `A 2–2:30pm ping window for ${hat ? hat.name : 'your noisiest hat'}`;
   }
-  if (reason === 'underestimated') return `Trust the ${ctx.factor}× estimates — plan at your real pace`;
+  if (reason === 'underestimated') return `Plan at your real pace: ${ctx.factor}× your first guess`;
   if (reason === 'never_captured') return 'Capture every promise the moment you make it';
   return 'Say no to one new ask — keep 10% slack';
 }

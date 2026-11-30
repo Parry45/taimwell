@@ -7,7 +7,8 @@ export type Kind = 'hat' | 'commitment' | 'settings' | 'calendar' | 'event';
 export interface Hat {
   id: string;
   name: string;
-  emoji: string;
+  /** legacy (v0.1); hats now show coloured letter tiles */
+  emoji?: string;
   color: string;
   budgetH: number;
   order: number;
@@ -70,6 +71,10 @@ export interface Settings {
   experiment?: string | null;
   breakUntil?: string | null;
   googleHint?: string | null;
+  /** when the 'connect your calendar' nudge on Today was last dismissed */
+  calendarNudgeAt?: string | null;
+  /** onboarding reached the install step */
+  installSeen?: boolean;
 }
 
 export interface CalendarRec {

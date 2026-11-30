@@ -1,77 +1,113 @@
-import { useEffect, useState } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import type { Session } from '@supabase/supabase-js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from './lib/supabase';
 import { isSupabaseConfigured } from './lib/config';
-import { startSyncLoop, syncNow } from './lib/db';
+import { clearLocal, startSyncLoop, syncNow } from './lib/db';
 import { useTaim } from './lib/hooks';
+import { AccountProvider, Account } from './lib/account';
+import { ensureProfile, isAdmin, Profile } from './lib/profile';
 import { ToastProvider } from './components/ui';
-import SignIn from './screens/SignIn';
-import { WelcomeHats, WelcomeSources, WelcomeWeek } from './screens/Onboarding';
+import SignedOut, { Loading, SetPassword, takeAfterAuth } from './screens/Auth';
+import { PickHats, YourHats, Hours, CalendarStep, Install, Ready } from './screens/Onboarding';
 import Today from './screens/Today';
 import Capture from './screens/Capture';
 import Inbox from './screens/Inbox';
 import Focus from './screens/Focus';
-import Done from './screens/Done';
+import { Done, Break } from './screens/Done';
 import Week from './screens/Week';
 import Resolve from './screens/Resolve';
 import AtRisk from './screens/AtRisk';
 import Review from './screens/Review';
 import Timeline from './screens/Timeline';
-import SettingsScreen from './screens/Settings';
+import { SettingsHome, ProfileScreen, HatsScreen, HoursScreen, CalendarsScreen, WhatsAppScreen, InviteScreen, FeedbackScreen, PrivacyScreen, Goodbye, GOODBYE_KEY } from './screens/Settings';
+import { AdminHome, AdminTesters, AdminFeedback } from './screens/Admin';
 import OAuthGoogle from './screens/OAuthGoogle';
-
-function Loading({ label = 'Putting your day in order…' }: { label?: string }) {
-  return (
-    <div className="page no-tab center" style={{ justifyContent: 'center' }}>
-      <div className="spin" />
-      <div className="muted small">{label}</div>
-    </div>
-  );
-}
 
 function Shell() {
   const t = useTaim();
   const loc = useLocation();
+  const nav = useNavigate();
+  useEffect(() => {
+    const after = takeAfterAuth();
+    if (after) nav(after, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   if (!t.ready) return <Loading />;
   const inWelcome = loc.pathname.startsWith('/welcome') || loc.pathname.startsWith('/oauth');
   if (!t.settings.onboarded && !inWelcome) return <Navigate to="/welcome/hats" replace />;
   return (
     <Routes>
       <Route path="/" element={<Today />} />
-      <Route path="/welcome/hats" element={<WelcomeHats />} />
-      <Route path="/welcome/week" element={<WelcomeWeek />} />
-      <Route path="/welcome/sources" element={<WelcomeSources />} />
+      <Route path="/welcome/hats" element={<PickHats />} />
+      <Route path="/welcome/your-hats" element={<YourHats />} />
+      <Route path="/welcome/hours" element={<Hours />} />
+      <Route path="/welcome/calendar" element={<CalendarStep />} />
+      <Route path="/welcome/install" element={<Install />} />
+      <Route path="/welcome/ready" element={<Ready />} />
       <Route path="/capture" element={<Capture />} />
       <Route path="/inbox" element={<Inbox />} />
       <Route path="/focus/:id" element={<Focus />} />
       <Route path="/done/:id" element={<Done />} />
+      <Route path="/break" element={<Break />} />
       <Route path="/week" element={<Week />} />
       <Route path="/week/resolve" element={<Resolve />} />
       <Route path="/risk/:id" element={<AtRisk />} />
       <Route path="/review" element={<Review />} />
       <Route path="/timeline" element={<Timeline />} />
-      <Route path="/settings" element={<SettingsScreen />} />
+      <Route path="/settings" element={<SettingsHome />} />
+      <Route path="/settings/profile" element={<ProfileScreen />} />
+      <Route path="/settings/hats" element={<HatsScreen />} />
+      <Route path="/settings/hours" element={<HoursScreen />} />
+      <Route path="/settings/calendars" element={<CalendarsScreen />} />
+      <Route path="/settings/whatsapp" element={<WhatsAppScreen />} />
+      <Route path="/settings/invite" element={<InviteScreen />} />
+      <Route path="/settings/feedback" element={<FeedbackScreen />} />
+      <Route path="/settings/privacy" element={<PrivacyScreen />} />
+      <Route path="/admin" element={<AdminHome />} />
+      <Route path="/admin/testers" element={<AdminTesters />} />
+      <Route path="/admin/feedback" element={<AdminFeedback />} />
       <Route path="/oauth/google" element={<OAuthGoogle />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
 
+interface SessionLite {
+  user: { id: string; email?: string; user_metadata?: Record<string, unknown> };
+}
+
 export default function App() {
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [session, setSession] = useState<SessionLite | null | undefined>(undefined);
+  const [recovering, setRecovering] = useState(false);
   const [synced, setSynced] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [goodbye, setGoodbye] = useState(() => {
+    try {
+      return sessionStorage.getItem(GOODBYE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    supabase.auth.getSession().then(({ data }: { data: { session: SessionLite | null } }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((event: string, s: SessionLite | null) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true);
+      setSession(s);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
   const userId = session?.user.id;
+  const refreshProfile = useCallback(() => {
+    void ensureProfile().then(setProfile);
+  }, []);
+
   useEffect(() => {
     if (!userId) return;
+    setSynced(false);
+    refreshProfile();
     startSyncLoop();
     let done = false;
     const finish = () => {
@@ -81,11 +117,34 @@ export default function App() {
       }
     };
     const t = setTimeout(finish, 6000); // never block the app on a slow network
-    void syncNow().finally(() => {
+    // A different person signed in on this phone: never mix their data with the last person's.
+    const guard = async () => {
+      let prev: string | null = null;
+      try {
+        prev = localStorage.getItem('tw_uid');
+        localStorage.setItem('tw_uid', userId);
+      } catch {
+        /* ignore */
+      }
+      if (prev && prev !== userId) await clearLocal();
+    };
+    void guard().then(syncNow).finally(() => {
       clearTimeout(t);
       finish();
     });
-  }, [userId]);
+  }, [userId, refreshProfile]);
+
+  const account: Account = useMemo(
+    () => ({
+      userId: userId || '',
+      email: session?.user.email || '',
+      metaName: (session?.user.user_metadata?.name as string) || null,
+      admin: isAdmin(session?.user.email),
+      profile,
+      refreshProfile
+    }),
+    [userId, session, profile, refreshProfile]
+  );
 
   if (!isSupabaseConfigured) {
     return (
@@ -95,11 +154,36 @@ export default function App() {
       </div>
     );
   }
+
+  let body;
+  if (session === undefined) body = <Loading />;
+  else if (recovering && session) body = <SetPassword onDone={() => setRecovering(false)} />;
+  else if (!session)
+    body = goodbye ? (
+      <Goodbye
+        onClose={() => {
+          try {
+            sessionStorage.removeItem(GOODBYE_KEY);
+          } catch {
+            /* ignore */
+          }
+          setGoodbye(false);
+        }}
+      />
+    ) : (
+      <SignedOut />
+    );
+  else if (!synced) body = <Loading label="Syncing your promises…" />;
+  else
+    body = (
+      <AccountProvider value={account}>
+        <Shell />
+      </AccountProvider>
+    );
+
   return (
     <ToastProvider>
-      <div className="app">
-        {session === undefined ? <Loading /> : !session ? <SignIn /> : !synced ? <Loading label="Syncing your promises…" /> : <Shell />}
-      </div>
+      <div className="app">{body}</div>
     </ToastProvider>
   );
 }

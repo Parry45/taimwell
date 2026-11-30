@@ -86,9 +86,9 @@ export function fmtDue(iso?: string | null, now = new Date()): string {
 }
 export function greeting(now = new Date()): string {
   const h = now.getHours();
-  if (h < 12) return 'Morning 🌤️';
-  if (h < 17) return 'Afternoon ☀️';
-  return 'Evening 🌙';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
 }
 /** ISO week number, for "Week 48" */
 export function isoWeek(d: Date): number {

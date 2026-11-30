@@ -161,3 +161,16 @@ export async function refreshCalendars(): Promise<string[]> {
 export async function setCalendar(rec: CalendarRec) {
   await put('calendar', rec);
 }
+
+/** Forget every Google account: removes calendars, their busy times and the saved tokens. */
+export async function disconnectGoogle() {
+  const cals = await getAll<CalendarRec>('calendar');
+  const evs = await getAll<EventRec>('event');
+  await removeMany([...cals.map((c) => c.id), ...evs.map((e) => e.id)]);
+  const tokens = readTokens();
+  for (const t of Object.values(tokens)) {
+    // best effort: tell Google to revoke the token too
+    void fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(t.token)}`, { method: 'POST' }).catch(() => {});
+  }
+  localStorage.removeItem(TOKENS_KEY);
+}

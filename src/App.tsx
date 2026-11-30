@@ -83,7 +83,9 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [goodbye, setGoodbye] = useState(() => {
     try {
-      return sessionStorage.getItem(GOODBYE_KEY) === '1';
+      const v = sessionStorage.getItem(GOODBYE_KEY) === '1';
+      sessionStorage.removeItem(GOODBYE_KEY); // show the goodbye once only
+      return v;
     } catch {
       return false;
     }

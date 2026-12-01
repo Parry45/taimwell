@@ -101,7 +101,7 @@ export default function Focus() {
     await saveCommitment(c!, { interruptions: [...interruptions, { at: new Date().toISOString(), label }] });
     if (!thenPause && note.trim()) {
       await saveCommitment(newCommitment({ title: note.trim(), source: kind === 'Call' ? 'call' : kind === 'Message' ? 'whatsapp' : 'manual', status: 'inbox' }));
-      toast('Captured to Inbox · keep going', { icon: 'inbox' });
+      toast('Saved to Inbox · keep going', { icon: 'inbox' });
     }
     if (thenPause && running) pause();
     setNote('');
@@ -113,7 +113,7 @@ export default function Focus() {
       <div className="row between">
         <span className="pill glass">
           <span className="dot" style={{ background: hat?.color || '#fff' }} />
-          {hat?.name || 'No hat'}
+          {hat?.name || 'No area'}
         </span>
         <button className="icon-btn sm glass" aria-label="Save and leave" onClick={() => finish(false)}>
           <Icon name="x" size={16} />
@@ -192,7 +192,7 @@ export default function Focus() {
         </Notice>
         <div className="row gap-8">
           <button className="btn secondary fill" onClick={() => logInterruption(false)}>
-            {note.trim() ? 'Capture & continue' : 'Log & continue'}
+            {note.trim() ? 'Save & continue' : 'Log & continue'}
           </button>
           <button className="btn primary fill" onClick={() => logInterruption(true)}>
             Pause timer

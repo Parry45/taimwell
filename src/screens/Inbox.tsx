@@ -117,7 +117,7 @@ export default function Inbox() {
         <div className="empty" style={{ marginTop: 80 }}>
           <Round icon="inbox" size={96} />
           <span className="display c-ink">Inbox zero.</span>
-          <span style={{ maxWidth: 280 }}>Nothing waiting. New captures land here until you decide.</span>
+          <span style={{ maxWidth: 280 }}>Nothing waiting. New tasks land here until you decide.</span>
         </div>
       )}
       {shown.map((c) => {
@@ -132,7 +132,7 @@ export default function Inbox() {
                   {[c.forWhom, SOURCE_LABEL[c.source], ago(c.createdAt)].filter(Boolean).join(' · ')}
                 </span>
                 <span className="metas">
-                  {hat ? <HatMeta hat={hat} /> : <Meta icon="tag">Pick a hat</Meta>}
+                  {hat ? <HatMeta hat={hat} /> : <Meta icon="tag">Pick an area</Meta>}
                   <Meta icon="clock">{fmtDur(adjusted(c, t.ctx.factor))}</Meta>
                 </span>
               </button>

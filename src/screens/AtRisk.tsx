@@ -65,7 +65,7 @@ export default function AtRisk() {
   if (mode === 'ask')
     return (
       <div className="page no-tab gap-16">
-        <Back label="At risk" onClick={() => setMode('options')} />
+        <Back label="Running late" onClick={() => setMode('options')} />
         <Head over={`Message to ${c.forWhom || 'them'}`} title="Ask for more time" />
         <textarea className="input" style={{ borderColor: 'var(--mark)', minHeight: 150 }} value={msg} onChange={(e) => setMsg(e.target.value)} />
         <div className="row gap-8">
@@ -107,7 +107,7 @@ export default function AtRisk() {
       <Back label="Today" to="/" />
       <div className="hero bg-warn-soft col gap-8">
         <span className="row gap-8 overline c-warn">
-          <Icon name="alert" size={16} stroke={2} /> {r?.late ? 'Late' : r?.atRisk ? 'At risk' : 'On track'}
+          <Icon name="alert" size={16} stroke={2} /> {r?.late ? 'Late' : r?.atRisk ? 'Running late' : 'On track'}
         </span>
         <h1 className="display">{c.title}</h1>
         <span>
@@ -121,8 +121,8 @@ export default function AtRisk() {
       <span className="overline">What you can do</span>
       <List>
         {c.forWhom || c.due ? <Li lead={<Tile icon="send" tone="mark" />} title={`Ask ${c.forWhom ? who : 'for'} a later date`} sub="Message drafted for you" chev onClick={() => setMode('ask')} /> : null}
-        {(r?.free || 0) >= 15 && <Li lead={<Tile icon="scissors" />} title="Do a shorter version" sub={`Fits in ${fmtDur(r?.free || 0)}`} chev onClick={shorter} />}
-        <Li lead={<Tile icon="move" tone="sunken" />} title="Make room this week" sub="See what could give" chev onClick={() => nav('/week/resolve')} />
+        {(r?.free || 0) >= 15 && <Li lead={<Tile icon="scissors" />} title="Do a shorter version" sub={`You have ${fmtDur(r?.free || 0)}`} chev onClick={shorter} />}
+        <Li lead={<Tile icon="move" tone="sunken" />} title="Make room this week" sub="Choose what to move or drop" chev onClick={() => nav('/week/resolve')} />
         <Li lead={<Tile icon="target" tone="sunken" />} title="Start it now" sub="Focus on it straight away" chev onClick={() => nav(`/focus/${c.id}`)} />
       </List>
       <div className="grow" />

@@ -67,8 +67,8 @@ function Invite() {
       )}
       <h1 className="display-xl">Give what matters your time.</h1>
       <List>
-        <Li lead={<Tile icon="inbox" />} title="Catch every promise" sub="WhatsApp, Slack, email, calls" />
-        <Li lead={<Tile icon="cal" />} title="See your real week" sub="Only commit to what fits" />
+        <Li lead={<Tile icon="inbox" />} title="Save every task" sub="WhatsApp, Slack, email, calls" />
+        <Li lead={<Tile icon="cal" />} title="See your real week" sub="Only take on what you have time for" />
         <Li lead={<Tile icon="alert" />} title="Get warned early" sub="With the message drafted" />
       </List>
       <div className="grow" />

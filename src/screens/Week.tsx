@@ -36,7 +36,7 @@ export default function Week() {
           <span className="small muted">{range}</span>
           <h1 className="display">This week</h1>
         </div>
-        {w.over > 0 ? <span className="pill risk">{fmtHours(w.over)} over</span> : <span className="pill lime">Fits · {fmtHours(Math.max(0, spare))} spare</span>}
+        {w.over > 0 ? <span className="pill risk">{fmtHours(w.over)} over</span> : <span className="pill lime">{fmtHours(Math.max(0, spare))} free</span>}
       </div>
 
       <div className="card">
@@ -54,14 +54,14 @@ export default function Week() {
           })}
         </div>
         <span className="small muted tc">
-          {fmtHours(w.committed)} promised · {fmtHours(w.available)} free · {fmtHours(w.meetings)} meetings taken out
+          {fmtHours(w.committed)} planned · {fmtHours(w.available)} free · {fmtHours(w.meetings)} meetings taken out
         </span>
       </div>
 
       {w.over > 0 && (
         <Notice icon="alert" tone="risk">
           {overDays.length ? `${overDays.join(' and ')} ${overDays.length === 1 ? 'is' : 'are'} over.` : 'The week is over.'}
-          {atRisk ? ` ${atRisk.title} is at risk.` : ''}
+          {atRisk ? ` ${atRisk.title} is running late.` : ''}
         </Notice>
       )}
 
@@ -85,13 +85,13 @@ export default function Week() {
             </div>
           );
         })}
-        {!w.perHat.length && <span className="muted small">Add your hats in Settings.</span>}
+        {!w.perHat.length && <span className="muted small">Add your areas in Settings.</span>}
         <span className="small faint">{ctx.samples >= 3 ? `Using your real pace: ${ctx.factor}× your first guess` : 'Learning your pace as you finish things'}</span>
       </div>
       <div className="grow" />
       {w.over > 0 ? (
         <button className="btn primary block" onClick={() => nav('/week/resolve')}>
-          Decide what gives
+          Make room
         </button>
       ) : (
         <button className="btn secondary block" onClick={() => nav('/capture')}>

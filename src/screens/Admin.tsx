@@ -92,7 +92,7 @@ export function AdminTesters() {
         </List>
       )}
       <Notice icon="shield" tone="mark">
-        Admins see accounts and activity, never promise content.
+        Admins see accounts and activity, never task content.
       </Notice>
     </div>
   );

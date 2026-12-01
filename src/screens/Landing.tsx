@@ -53,7 +53,7 @@ const HATS: [string, string][] = [
 
 const FAQ: [string, string][] = [
   ['Is Taimwell free?', "Yes. It's free while it's in beta."],
-  ['Who can see my promises?', 'Only you. Not other people using Taimwell, and not the people who run it.'],
+  ['Who can see my tasks?', 'Only you. Not other people using Taimwell, and not the people who run it.'],
   ['Does it work on iPhone?', 'Yes. Open usetaimwell.app in Safari, tap Share, then Add to Home Screen. It works like an app, even offline.'],
   ['Do I need Google Calendar?', "No. It helps Taimwell see your real free time, but you can set your working hours by hand instead."],
   ['Can I export or delete my data?', 'Yes, any time, from Settings → Privacy & account. Deleting your account removes everything.']
@@ -105,7 +105,7 @@ export default function Landing() {
 
       <header className="lp-hero lp-wrap">
         <span className="lp-chip">
-          <span className="lp-tag">New</span> Paste a WhatsApp message, get a promise
+          <span className="lp-tag">New</span> Paste a WhatsApp message, get a task
         </span>
         <h1>
           Give what matters
@@ -114,9 +114,9 @@ export default function Landing() {
         <div className="lp-hero-foot">
           <div className="lp-hero-left">
             <p className="lp-lead">
-              Every promise in one honest week.
+              A simple planner that tells you if you have time
               <br />
-              Without the overwhelm.
+              before you say yes to something new.
             </p>
             <div className="lp-cta-row">
               <Cta />
@@ -130,7 +130,7 @@ export default function Landing() {
 
       <section className="lp-stage lp-wrap" aria-label="Taimwell on a phone">
         <div className="lp-poster lime">
-          <span className="lp-poster-tag">TAIMWELL · FIELD NOTES NO. 01</span>
+          <span className="lp-poster-tag">TAIMWELL · YOUR WEEK</span>
           <span className="lp-poster-rule" />
           <span className="lp-poster-title">
             Say yes
@@ -140,7 +140,7 @@ export default function Landing() {
         </div>
         <div className="lp-poster violet">
           <span className="lp-rings" />
-          <span className="lp-poster-foot">Keep every yes.</span>
+          <span className="lp-poster-foot">Never forget a task.</span>
         </div>
         <div className="lp-stage-phone">
           <Phone scale={0.82}>
@@ -151,27 +151,27 @@ export default function Landing() {
           <MockCapture />
         </div>
         <span className="lp-float">
-          <Icon name="check" size={18} stroke={2.4} color="var(--lime)" /> Fits · Thu 7:00–9:25pm
+          <Icon name="check" size={18} stroke={2.4} color="var(--lime)" /> You have time · Thu 7:00–9:25pm
         </span>
       </section>
 
       <section className="lp-intro lp-wrap-narrow">
         <h2 className="tc">
-          Catch every promise.
+          Save every task people ask of you.
           <br />
-          Commit only what fits.
+          Take on only what you have time for.
         </h2>
         <DashedRows
           rows={[
             ['msg', 'Paste from WhatsApp, Slack or email,', 'and Taimwell reads who, what and when'],
-            ['lock', 'Private by default,', 'only you ever see your promises'],
+            ['lock', 'Private by default,', 'only you see your tasks'],
             ['wifioff', 'Works on your Home Screen,', 'even with no signal']
           ]}
         />
       </section>
 
       <section className="lp-band">
-        <p className="lp-band-title">For people who wear many hats</p>
+        <p className="lp-band-title">For people juggling a lot</p>
         <div className="lp-hats lp-wrap">
           {HATS.map(([h, c]) => (
             <span key={h}>
@@ -185,13 +185,13 @@ export default function Landing() {
       <section className="lp-story lp-wrap" id="how">
         <h2>
           Taimwell helps before you say yes,
-          <br /> during your week, and when things slip.
+          <br /> during your week, and when you fall behind.
         </h2>
         <div className="lp-story-row">
           <div className="lp-story-text">
             <span className="lp-eyebrow">Before you say yes</span>
-            <h3>See if it fits. Before you promise.</h3>
-            <p>Paste the message. Taimwell reads who it's for and when it's due, then shows exactly where it fits in your real free time, at the pace you really work.</p>
+            <h3>Check your free time before you agree.</h3>
+            <p>Paste a request from WhatsApp, email or Slack. Taimwell finds who it's for and the deadline, then shows when you're free to do it.</p>
           </div>
           <div className="lp-story-vis lime bottom">
             <MockCapture />
@@ -200,8 +200,8 @@ export default function Landing() {
         <div className="lp-story-row flip">
           <div className="lp-story-text">
             <span className="lp-eyebrow">During your week</span>
-            <h3>Today, without the noise.</h3>
-            <p>Everything due today in one calm list, with what's coming up underneath and a week view per hat. Focus mode keeps one promise on screen.</p>
+            <h3>Everything due today, in one list.</h3>
+            <p>See today's tasks first, with what's coming next underneath. Focus mode shows one task at a time so you can get it done.</p>
           </div>
           <div className="lp-story-vis mark">
             <Phone scale={0.7}>
@@ -211,9 +211,9 @@ export default function Landing() {
         </div>
         <div className="lp-story-row">
           <div className="lp-story-text">
-            <span className="lp-eyebrow">When it slips</span>
-            <h3>Hear it days early, not at the deadline.</h3>
-            <p>If a promise won't make it, Taimwell says so early and drafts a kind message asking for more time. You just press send.</p>
+            <span className="lp-eyebrow">If you fall behind</span>
+            <h3>Get a warning early if you're running late.</h3>
+            <p>If a task won't be ready in time, Taimwell tells you days before the deadline and writes a polite message asking for more time. You just press send.</p>
           </div>
           <div className="lp-story-vis warn">
             <Phone scale={0.7}>
@@ -224,16 +224,16 @@ export default function Landing() {
       </section>
 
       <section className="lp-gap">
-        <span className="lp-eyebrow">The gap</span>
+        <span className="lp-eyebrow">Why it happens</span>
         <h2 className="tc">
-          You're not bad at time.
+          You're not bad with time.
           <br />
-          You're saying yes in five places
+          People ask you for things in five places,
           <br />
-          and keeping track in none.
+          and you track them in none.
         </h2>
-        <p className="tc">WhatsApp, Slack, email, calls, the corridor. Taimwell is the one place every yes lands, so nothing gets forgotten and nothing gets promised twice.</p>
-        <strong className="tc">Fewer broken promises. More evenings back.</strong>
+        <p className="tc">Requests come by WhatsApp, Slack, email, calls and in person. Taimwell keeps them all in one place, so nothing gets forgotten and you don't double-book yourself.</p>
+        <strong className="tc">Stop forgetting things. Stop overbooking yourself.</strong>
       </section>
 
       <section className="lp-split lp-wrap" id="calendar">
@@ -276,7 +276,7 @@ export default function Landing() {
       </section>
 
       <section className="lp-closing">
-        <h2 className="tc">Your week, finally honest.</h2>
+        <h2 className="tc">See your real week.</h2>
         <p>Two minutes to set up. Free during the beta.</p>
         <div className="lp-cta-row center">
           <Cta tone="lime" />

@@ -70,7 +70,7 @@ export default function Today() {
                     <>
                       {c.due && <Meta icon="cal">{fmtDue(c.due, ctx.now)}</Meta>}
                       <Meta icon="clock">{fmtDur(remaining(c, ctx.factor))}</Meta>
-                      {r?.atRisk && <Meta icon="alert" tone="risk">At risk</Meta>}
+                      {r?.atRisk && <Meta icon="alert" tone="risk">Running late</Meta>}
                     </>
                   )
                 }
@@ -84,7 +84,7 @@ export default function Today() {
       return;
     }
     await saveCommitment(c, { status: 'done', doneAt: new Date().toISOString() });
-    toast(`Promise kept: ${c.title}`, { action: { label: 'Undo', run: () => void saveCommitment(c, { status: 'open', doneAt: undefined }) } });
+    toast(`Done: ${c.title}`, { action: { label: 'Undo', run: () => void saveCommitment(c, { status: 'open', doneAt: undefined }) } });
   }
 
   return (
@@ -143,9 +143,9 @@ export default function Today() {
         <div className="hero bg-lime col gap-8">
           <span className="bubble" style={{ width: 170, height: 170, right: -40, top: -60 }} />
           <span className="display">Nothing on yet.</span>
-          <span>Your first promise is one tap away.</span>
+          <span>Your first task is one tap away.</span>
           <button className="pill ink" style={{ alignSelf: 'flex-start', padding: '10px 14px' }} onClick={() => nav('/capture')}>
-            <Icon name="plus" size={14} stroke={2.4} color="var(--lime)" /> Capture a promise
+            <Icon name="plus" size={14} stroke={2.4} color="var(--lime)" /> Add a task
           </button>
         </div>
       ) : allDone ? (
@@ -234,7 +234,7 @@ export default function Today() {
           <span className="overline">Ways to start</span>
           <List>
             <Li lead={<Tile icon="msg" />} title="Paste a message" sub="Copy a WhatsApp ask, then tap +" chev onClick={() => nav('/capture')} />
-            <Li lead={<Tile icon="inbox" tone="mark" />} title="Brain-dump into Inbox" sub="Sort it later, promise nothing yet" chev onClick={() => nav('/capture')} />
+            <Li lead={<Tile icon="inbox" tone="mark" />} title="Brain-dump into Inbox" sub="Sort it later, nothing added yet" chev onClick={() => nav('/capture')} />
             {!t.calendars.length && isGoogleConfigured && <Li lead={<Tile icon="cal" tone="sunken" />} title="Connect your calendar" sub="Two taps · read-only" chev onClick={() => nav('/settings/calendars')} />}
           </List>
         </>

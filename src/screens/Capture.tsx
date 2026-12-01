@@ -112,21 +112,21 @@ export default function Capture() {
   }
   async function commit() {
     const slot = fit!.slot && !fit!.slot.partial ? { start: fit!.slot.start.toISOString(), end: fit!.slot.end.toISOString() } : null;
-    await saveCommitment(draft!, { title: draft!.title.trim() || 'New promise', status: 'open', committedAt: new Date().toISOString(), slot });
+    await saveCommitment(draft!, { title: draft!.title.trim() || 'New task', status: 'open', committedAt: new Date().toISOString(), slot });
     await rememberPerson();
-    toast(slot ? `Committed · planned ${DAY_SHORT[fit!.slot!.start.getDay()]} ${fmtRange(fit!.slot!.start, fit!.slot!.end)}` : 'Committed');
+    toast(slot ? `Added · planned ${DAY_SHORT[fit!.slot!.start.getDay()]} ${fmtRange(fit!.slot!.start, fit!.slot!.end)}` : 'Added to your week');
     nav('/', { replace: true });
   }
   async function later() {
-    await saveCommitment(draft!, { title: draft!.title.trim() || 'New promise', status: 'inbox' });
+    await saveCommitment(draft!, { title: draft!.title.trim() || 'New task', status: 'inbox' });
     await rememberPerson();
-    toast('Saved to Inbox · not promised yet', { icon: 'inbox' });
+    toast('Saved to Inbox · not added yet', { icon: 'inbox' });
     nav(-1);
   }
   async function askLater() {
     const base = draft!.due ? new Date(draft!.due) : now;
     const nd = addDays(base, 7);
-    const d = { ...draft!, title: draft!.title.trim() || 'New promise' };
+    const d = { ...draft!, title: draft!.title.trim() || 'New task' };
     const r = await shareText(renegotiateMsg(d, nd), d.source);
     await saveCommitment(d, { due: nd.toISOString(), status: 'open', committedAt: new Date().toISOString(), slot: null });
     await rememberPerson();
@@ -142,7 +142,7 @@ export default function Capture() {
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
         <div className="grabber" />
         <div className="row between">
-          <span className="heading">{listening ? 'Listening…' : existing ? 'Sort this promise' : 'New promise'}</span>
+          <span className="heading">{listening ? 'Listening…' : existing ? 'Sort this task' : 'New task'}</span>
           <div className="row gap-8">
             {!blank && !listening && (
               <span className="pill">
@@ -185,7 +185,7 @@ export default function Capture() {
               )
             )}
 
-            <input className="input big" style={{ borderColor: 'var(--mark)' }} placeholder="What are you promising?" value={draft.title} onChange={(e) => set({ title: e.target.value })} />
+            <input className="input big" style={{ borderColor: 'var(--mark)' }} placeholder="What's the task?" value={draft.title} onChange={(e) => set({ title: e.target.value })} />
 
             <div className="scroll-x">
               {t.hats.map((h) => (
@@ -239,7 +239,7 @@ export default function Capture() {
               (fit.fits ? (
                 <div className="notice ok">
                   <Icon name="check" size={18} color="var(--ok)" stroke={2.4} />
-                  <span className="strong">Fits · {slotLabel}</span>
+                  <span className="strong">You have time · {slotLabel}</span>
                 </div>
               ) : (
                 <>
@@ -250,9 +250,9 @@ export default function Capture() {
                     </span>
                   </div>
                   <List flat>
-                    <Li title="Make room" sub="See what could give this week" chev onClick={() => nav('/week/resolve')} />
+                    <Li title="Make room" sub="Choose what to move or drop this week" chev onClick={() => nav('/week/resolve')} />
                     <Li title="Ask for a later date" sub={draft.forWhom ? `Draft a message to ${draft.forWhom.split(' ')[0]}` : 'Draft a message'} chev onClick={askLater} />
-                    <Li title="Save to Inbox" sub="Decide later, promise nothing" chev onClick={later} />
+                    <Li title="Save to Inbox" sub="Decide later, nothing added yet" chev onClick={later} />
                   </List>
                 </>
               ))}

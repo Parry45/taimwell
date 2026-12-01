@@ -74,7 +74,7 @@ export async function saveCommitment(c: Commitment, patch: Partial<Commitment> =
 export function newCommitment(p: Partial<Commitment>): Commitment {
   return {
     id: uid(),
-    title: 'New promise',
+    title: 'New task',
     hatId: null,
     source: 'manual',
     estimateMin: 60,

@@ -108,7 +108,7 @@ export function MockToday() {
         </div>
         <div className="notice warn fill">
           <Icon name="alert" size={18} color="var(--warn)" />
-          <span className="strong fill">1 at risk</span>
+          <span className="strong fill">1 running late</span>
         </div>
       </div>
       <MockTask item={c('a', 'Approve vendor invoices', 'j2', true)} metas={<Meta icon="check">Done 11:40</Meta>} />
@@ -160,7 +160,7 @@ export function MockCapture() {
     <div className="sheet mock-sheet" aria-hidden>
       <div className="grabber" />
       <div className="row between">
-        <span className="heading">New promise</span>
+        <span className="heading">New task</span>
         <span className="pill">
           <Icon name="msg" size={13} /> WhatsApp
         </span>
@@ -180,11 +180,11 @@ export function MockCapture() {
       </div>
       <div className="notice ok">
         <Icon name="check" size={18} color="var(--ok)" stroke={2.4} />
-        <span className="strong">Fits · Thu 7:00–9:25pm</span>
+        <span className="strong">You have time · Thu 7:00–9:25pm</span>
       </div>
       <div className="row gap-8">
         <span className="btn secondary fill">Later</span>
-        <span className="btn primary fill">Commit</span>
+        <span className="btn primary fill">Add to my week</span>
       </div>
     </div>
   );
@@ -213,7 +213,7 @@ export function MockWeek() {
           <span className="small muted">30 Nov – 6 Dec</span>
           <span className="display">This week</span>
         </div>
-        <span className="pill lime">Fits · 4h spare</span>
+        <span className="pill lime">4h free</span>
       </div>
       <div className="card">
         <div className="weekbars">
@@ -270,8 +270,8 @@ export function MockRisk() {
         {(
           [
             ['send', 'var(--mark-soft)', 'var(--mark)', 'Ask Kofi for Monday', 'Message drafted for you'],
-            ['scissors', 'var(--lime-soft)', 'var(--ink)', 'Do a shorter version', 'Fits in 1h 10'],
-            ['move', 'var(--sunken)', 'var(--ink)', 'Make room this week', 'See what could give']
+            ['scissors', 'var(--lime-soft)', 'var(--ink)', 'Do a shorter version', 'You have 1h 10 for it'],
+            ['move', 'var(--sunken)', 'var(--ink)', 'Make room this week', 'Choose what to move or drop']
           ] as [string, string, string, string, string][]
         ).map(([i, bg, fg, t, s]) => (
           <div key={t} className="li">

@@ -175,7 +175,7 @@ export default function App() {
     ) : (
       <SignedOut />
     );
-  else if (!synced) body = <Loading label="Syncing your promises…" />;
+  else if (!synced) body = <Loading label="Syncing your tasks…" />;
   else
     body = (
       <AccountProvider value={account}>

@@ -117,7 +117,7 @@ export function parseCapture(raw: string, now = new Date()): ParsedCapture {
     .trim();
   if (title.length > 90) title = title.slice(0, 87).trimEnd() + '…';
   if (title) title = title[0].toUpperCase() + title.slice(1);
-  return { title: title || 'New promise', forWhom, due: due ? due.toISOString() : null, quote };
+  return { title: title || 'New task', forWhom, due: due ? due.toISOString() : null, quote };
 }
 
 function escapeRx(s: string): string {

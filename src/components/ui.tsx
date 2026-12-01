@@ -179,7 +179,7 @@ export function Meta({ icon, hat, tone, children }: { icon?: string; hat?: Hat |
 }
 
 export function HatMeta({ hat }: { hat?: Hat | null }) {
-  return <Meta hat={hat || null}>{hat?.name || 'No hat'}</Meta>;
+  return <Meta hat={hat || null}>{hat?.name || 'No area'}</Meta>;
 }
 
 export function Notice({ icon = 'info', tone = 'info', children, right, onClick }: { icon?: string; tone?: 'warn' | 'risk' | 'ok' | 'mark' | 'info' | 'ink'; children: ReactNode; right?: ReactNode; onClick?: () => void }) {
@@ -450,7 +450,7 @@ export function TabBar() {
         {link('/week', 'cal', 'Week')}
         {link('/review', 'review', 'Review')}
       </div>
-      <button className="fab" aria-label="Capture a promise" onClick={() => nav('/capture')}>
+      <button className="fab" aria-label="Add a task" onClick={() => nav('/capture')}>
         <Icon name="plus" size={26} stroke={2.2} />
       </button>
     </nav>

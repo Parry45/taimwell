@@ -47,7 +47,7 @@ export default function TaskSheet({ c, onClose }: { c: Commitment | null; onClos
         <Meta icon="cal">{fmtDue(c.due, now)}</Meta>
         <Meta icon="clock">{fmtDur(remaining(c, t.ctx.factor))} left</Meta>
         {c.forWhom && <Meta icon="user">{c.forWhom}</Meta>}
-        {r?.atRisk && <Meta icon="alert" tone="risk">{r.late ? 'Late' : 'At risk'}</Meta>}
+        {r?.atRisk && <Meta icon="alert" tone="risk">{r.late ? 'Late' : 'Running late'}</Meta>}
       </div>
       {(c.sourceText || c.slot) && (
         <List flat>

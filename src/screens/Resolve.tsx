@@ -47,7 +47,7 @@ export default function Resolve() {
     if (o.action === 'move') return `${c.due ? `Due ${fmtDue(c.due)}` : 'No deadline'} · ${gain}`;
     if (o.action === 'delegate') return `Handover note drafted · ${gain}`;
     if (o.action === 'renegotiate') return `Message drafted · ${gain}`;
-    return `${c.forWhom ? 'Polite no drafted' : 'Not promised to anyone'} · ${gain}`;
+    return `${c.forWhom ? 'Polite no drafted' : 'Not for anyone else'} · ${gain}`;
   }
 
   async function apply() {
@@ -81,14 +81,14 @@ export default function Resolve() {
       <Back label="Week" to="/week" />
       {w.over <= 0 && !sel.size ? (
         <>
-          <Head title="Your week fits" sub="Nothing has to give." />
+          <Head title="Your week fits" sub="You have time for everything." />
           <Notice icon="check" tone="ok">
             You have room this week. Keep some slack for surprises.
           </Notice>
         </>
       ) : (
         <>
-          <Head title={`Free up ${fmtDur(w.over)}`} sub="Pick what gives. The bar fills as you choose." />
+          <Head title={`Free up ${fmtDur(w.over)}`} sub="Pick what to move or drop. The bar fills as you choose." />
           <div className="card gap-8">
             <div className="row between">
               <span className="strong">{still > 0 ? 'Freed' : 'Back in the green'}</span>

@@ -20,7 +20,7 @@ export default function HatEditor({ hat, onClose, canDelete = true, isNew }: { h
   const set = (p: Partial<Hat>) => setH({ ...h, ...p });
   return (
     <Sheet open={!!hat} onClose={onClose}>
-      <SheetHead title={isNew ? 'New hat' : 'Edit hat'} right={<HatTile hat={{ ...h, name: h.name || '?' }} size={36} />} />
+      <SheetHead title={isNew ? 'New area' : 'Edit area'} right={<HatTile hat={{ ...h, name: h.name || '?' }} size={36} />} />
       <label className="field">
         <span className="field-label">Name</span>
         <input className="input big" value={h.name} onChange={(e) => set({ name: e.target.value })} placeholder="e.g. Day job, Studies, Family" autoFocus={isNew} />

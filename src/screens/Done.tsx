@@ -30,7 +30,7 @@ export function Done() {
         <Round icon="check" size={112} stroke={2.6} shadow />
       </span>
       <h1 className="display-xl" style={{ fontSize: 40 }}>
-        Promise kept.
+        Done!
       </h1>
       <span>
         {c.title}

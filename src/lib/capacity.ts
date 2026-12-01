@@ -469,10 +469,10 @@ export function experimentFor(reason: SlipReason | null, ctx: Ctx): string | nul
     });
     const top = [...byHat.entries()].sort((a, b) => b[1] - a[1])[0];
     const hat = ctx.hats.find((h) => h.id === top?.[0]);
-    return `A 2–2:30pm ping window for ${hat ? hat.name : 'your noisiest hat'}`;
+    return `A 2–2:30pm ping window for ${hat ? hat.name : 'your busiest area'}`;
   }
   if (reason === 'underestimated') return `Plan at your real pace: ${ctx.factor}× your first guess`;
-  if (reason === 'never_captured') return 'Capture every promise the moment you make it';
+  if (reason === 'never_captured') return 'Add every task the moment you say yes';
   return 'Say no to one new ask — keep 10% slack';
 }
 

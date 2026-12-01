@@ -28,7 +28,7 @@ export default function Review() {
   const patterns = useMemo(() => {
     const out: [string, string, string, 'warn' | 'mark' | 'lime'][] = [];
     if (ctx.samples >= 3 && Math.abs(ctx.factor - 1) >= 0.15)
-      out.push(['clock', ctx.factor > 1 ? `Things take ${ctx.factor}× your guess` : `You finish faster than you guess`, 'New captures already use your real pace', 'warn']);
+      out.push(['clock', ctx.factor > 1 ? `Things take ${ctx.factor}× your guess` : `You finish faster than you guess`, 'New tasks already use your real pace', 'warn']);
     const ints = t.commitments.flatMap((c) => (c.interruptions || []).filter((i) => inR(i.at)).map((i) => ({ ...i, hat: c.hatId })));
     if (ints.length) {
       const byKind = new Map<string, number>();
@@ -92,7 +92,7 @@ export default function Review() {
         <>
           <Head
             over={`Step 1 of 4 · week of ${range}`}
-            title={!r.kept.length && !dueInWeek.length ? 'A quiet week' : dueInWeek.length ? `You kept ${r.kept.length} of ${Math.max(r.kept.length, dueInWeek.length)} promises` : `You kept ${r.kept.length} promise${r.kept.length === 1 ? '' : 's'}`}
+            title={!r.kept.length && !dueInWeek.length ? 'A quiet week' : dueInWeek.length ? `You finished ${r.kept.length} of ${Math.max(r.kept.length, dueInWeek.length)} tasks` : `You finished ${r.kept.length} task${r.kept.length === 1 ? '' : 's'}`}
             sub={!r.kept.length && !dueInWeek.length ? 'Nothing was due. Next week starts fresh.' : undefined}
           />
           <div className="hero bg-lime col gap-4">
@@ -171,7 +171,7 @@ export default function Review() {
                     </span>
                   )}
                 </div>
-                <span className="small muted">{c.forWhom ? `For ${c.forWhom}` : 'Not promised to anyone'}</span>
+                <span className="small muted">{c.forWhom ? `For ${c.forWhom}` : 'Not for anyone else'}</span>
                 <div className="row gap-8">
                   {(
                     [
@@ -194,7 +194,7 @@ export default function Review() {
       )}
       {step === 4 && (
         <>
-          <Head over="Step 4 of 4" title="Shape next week" sub="Hours for each hat. Taimwell checks it fits." />
+          <Head over="Step 4 of 4" title="Shape next week" sub="Hours for each area. Taimwell checks you have the time." />
           <List>
             {t.hats.map((h) => (
               <Li

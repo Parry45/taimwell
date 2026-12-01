@@ -41,7 +41,7 @@ export function SettingsHome() {
         Your week
       </span>
       <List>
-        <Li lead={<Tile icon="tag" />} title="Hats" value={t.hats.length} chev onClick={() => nav('/settings/hats')} />
+        <Li lead={<Tile icon="tag" />} title="Areas" value={t.hats.length} chev onClick={() => nav('/settings/hats')} />
         <Li lead={<Tile icon="clock" />} title="Working hours" value={`${weeklyHours(t.settings)}h / wk`} chev onClick={() => nav('/settings/hours')} />
         <Li lead={<Tile icon="cal" />} title="Calendars" value={t.calendars.length ? `${calsOn} on` : 'Connect'} chev onClick={() => nav('/settings/calendars')} />
         <Li lead={<Tile icon="share" />} title="Share from WhatsApp" value="Set up" chev onClick={() => nav('/settings/whatsapp')} />
@@ -105,7 +105,7 @@ export function HatsScreen() {
   return (
     <div className="page no-tab gap-16">
       <Back label="Settings" to="/settings" />
-      <Head title="Your hats" sub="The roles your time is split between." />
+      <Head title="Your areas" sub="The parts of life your time is split between." />
       <HatList
         hats={t.hats}
         onEdit={(h) => {
@@ -120,7 +120,7 @@ export function HatsScreen() {
           setEditing(newHat(t.hats.length));
         }}
       >
-        <Icon name="plus" size={18} stroke={2} /> Add a hat
+        <Icon name="plus" size={18} stroke={2} /> Add an area
       </button>
       <HatEditor hat={editing} isNew={isNew} onClose={() => setEditing(null)} canDelete={t.hats.length > 1} />
     </div>
@@ -310,7 +310,7 @@ export function FeedbackScreen() {
         placeholder={kind === 'bug' ? 'What happened? What did you expect?' : kind === 'love' ? 'What do you like?' : 'What would make Taimwell better for you?'}
         autoFocus
       />
-      <span className="small faint">Sends your app version and phone type. Never your promises.</span>
+      <span className="small faint">Sends your app version and phone type. Never your tasks.</span>
       {err && (
         <Notice icon="alert" tone="warn">
           {err}
@@ -416,7 +416,7 @@ export function PrivacyScreen() {
           <Round icon="trash" tone="riskSolid" size={48} />
           <h1 className="display">Delete your account?</h1>
           <span>
-            This permanently removes {promises} promise{promises === 1 ? '' : 's'}, {t.hats.length} hat{t.hats.length === 1 ? '' : 's'}, all reviews, and your calendar connection. It can't be undone.
+            This permanently removes {promises} task{promises === 1 ? '' : 's'}, {t.hats.length} area{t.hats.length === 1 ? '' : 's'}, all reviews, and your calendar connection. It can't be undone.
           </span>
         </div>
         <button className="quiet" onClick={exportData}>
@@ -438,7 +438,7 @@ export function PrivacyScreen() {
       <Back label="Settings" to="/settings" />
       <Head title="Your data" />
       <List>
-        <Li lead={<Tile icon="shield" />} title="Only you can see your promises" sub="Not Parry, not other testers" />
+        <Li lead={<Tile icon="shield" />} title="Only you can see your tasks" sub="Not Parry, not other testers" />
         <Li lead={<Tile icon="cal" />} title="Calendar is read-only" sub="Busy times only, never shared" />
         <Li lead={<Tile icon="lock" />} title="Stored securely in the cloud" sub="Synced across your devices, kept on your phone for offline use" />
       </List>
@@ -457,7 +457,7 @@ export function PrivacyScreen() {
       <Sheet open={signOut} onClose={() => setSignOut(false)}>
         <Round icon="logout" tone="mark" size={56} />
         <h2 className="display">Sign out of Taimwell?</h2>
-        <p className="muted">Your promises stay safe in your account. Sign in again any time.</p>
+        <p className="muted">Your tasks stay safe in your account. Sign in again any time.</p>
         {unsynced > 0 && (
           <Notice icon="alert" tone="warn">
             {unsynced} change{unsynced === 1 ? " hasn't" : "s haven't"} synced yet. We'll try to sync first; if you're offline, connect before signing out or they'll be lost.

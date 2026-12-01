@@ -10,7 +10,7 @@ function Num({ n, on }: { n: number; on?: boolean }) {
 
 /** "Send to Taimwell" from WhatsApp on iPhone, via a one-time Shortcut. */
 export default function ShortcutGuide() {
-  const origin = typeof location !== 'undefined' ? location.origin : 'https://taimwellapp.vercel.app';
+  const origin = typeof location !== 'undefined' ? location.origin : 'https://www.usetaimwell.app';
   return (
     <div className="col gap-12">
       <span className="heading">Send to Taimwell from WhatsApp</span>

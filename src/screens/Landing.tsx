@@ -10,7 +10,7 @@ function Logo({ inverse }: { inverse?: boolean }) {
   return (
     <Link to="/" className="lp-logo" style={{ color: inverse ? '#fff' : undefined }}>
       <img className="logo-mark" src="/logo.svg" alt="" />
-      taimwell
+      Taimwell
     </Link>
   );
 }

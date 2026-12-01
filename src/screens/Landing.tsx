@@ -9,7 +9,7 @@ const CONTACT = 'parrybernard007@gmail.com';
 function Logo({ inverse }: { inverse?: boolean }) {
   return (
     <Link to="/" className="lp-logo" style={{ color: inverse ? '#fff' : undefined }}>
-      <span className="logo-mark">T</span>
+      <img className="logo-mark" src="/logo.svg" alt="" />
       taimwell
     </Link>
   );

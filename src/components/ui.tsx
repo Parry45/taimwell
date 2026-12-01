@@ -268,7 +268,7 @@ export function Head({ over, title, sub, xl }: { over?: ReactNode; title: ReactN
 export function Logo() {
   return (
     <div className="row gap-8">
-      <span className="logo-mark">T</span>
+      <img className="logo-mark" src="/logo.svg" alt="" />
       <span className="heading">Taimwell</span>
     </div>
   );

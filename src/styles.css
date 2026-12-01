@@ -293,7 +293,7 @@ textarea.input { resize: none; min-height: 110px; line-height: 1.5; }
 .wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 44px; }
 .wave i { width: 5px; border-radius: 3px; background: var(--mark); animation: wave 0.9s ease-in-out infinite; }
 @keyframes wave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
-.logo-mark { width: 30px; height: 30px; border-radius: 999px; background: var(--lime); display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink); flex: none; }
+.logo-mark { width: 30px; height: 30px; border-radius: 8px; display: block; flex: none; }
 .weekbars { display: flex; justify-content: space-between; align-items: flex-end; height: 150px; }
 .weekbars .wb { width: 36px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
 .weekbars .wb span.b { width: 22px; border-radius: 8px; min-height: 6px; }
@@ -320,7 +320,7 @@ textarea.input { resize: none; min-height: 110px; line-height: 1.5; }
 .lp-banner { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--ink); color: #fff !important; padding: 10px 16px; font-size: 14px; text-align: center; }
 .lp-nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
 .lp-logo { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -0.03em; }
-.lp-logo .logo-mark { width: 29px; height: 29px; font-size: 15px; }
+.lp-logo .logo-mark { width: 30px; height: 30px; }
 .lp-links { display: flex; gap: 36px; color: var(--text2); font-size: 15px; }
 .lp-links a:hover { color: var(--ink); }
 .lp-nav-right { display: flex; align-items: center; gap: 20px; }

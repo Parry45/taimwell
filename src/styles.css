@@ -422,7 +422,7 @@ textarea.input { resize: none; min-height: 110px; line-height: 1.5; }
   .lp-stage { height: 470px; margin-bottom: 56px; overflow: hidden; width: 100%; }
   .lp-poster.lime { left: -20px; top: 70px; width: 56%; height: 360px; }
   .lp-poster.violet { right: -20px; top: 40px; width: 52%; height: 380px; }
-  .lp-poster-title, .lp-poster-tag, .lp-poster-rule { display: none; }
+  .lp-poster-title, .lp-poster-tag, .lp-poster-rule, .lp-poster-foot { display: none; }
   .lp-stage-phone { top: 20px; }
   .lp-stage-phone .mock { transform: scale(0.62); transform-origin: top center; }
   .lp-stage-capture { display: none; }

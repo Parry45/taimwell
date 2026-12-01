@@ -85,7 +85,7 @@ export default function Week() {
             </div>
           );
         })}
-        {!w.perHat.length && <span className="muted small">Add your areas in Settings.</span>}
+        {!w.perHat.length && <span className="muted small">Add your roles in Settings.</span>}
         <span className="small faint">{ctx.samples >= 3 ? `Using your real pace: ${ctx.factor}× your first guess` : 'Learning your pace as you finish things'}</span>
       </div>
       <div className="grow" />

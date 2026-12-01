@@ -41,7 +41,7 @@ export function SettingsHome() {
         Your week
       </span>
       <List>
-        <Li lead={<Tile icon="tag" />} title="Areas" value={t.hats.length} chev onClick={() => nav('/settings/hats')} />
+        <Li lead={<Tile icon="tag" />} title="Roles" value={t.hats.length} chev onClick={() => nav('/settings/hats')} />
         <Li lead={<Tile icon="clock" />} title="Working hours" value={`${weeklyHours(t.settings)}h / wk`} chev onClick={() => nav('/settings/hours')} />
         <Li lead={<Tile icon="cal" />} title="Calendars" value={t.calendars.length ? `${calsOn} on` : 'Connect'} chev onClick={() => nav('/settings/calendars')} />
         <Li lead={<Tile icon="share" />} title="Share from WhatsApp" value="Set up" chev onClick={() => nav('/settings/whatsapp')} />
@@ -105,7 +105,7 @@ export function HatsScreen() {
   return (
     <div className="page no-tab gap-16">
       <Back label="Settings" to="/settings" />
-      <Head title="Your areas" sub="The parts of life your time is split between." />
+      <Head title="Your roles" sub="Work, side jobs, family, church. Each one gets its own hours." />
       <HatList
         hats={t.hats}
         onEdit={(h) => {
@@ -120,7 +120,7 @@ export function HatsScreen() {
           setEditing(newHat(t.hats.length));
         }}
       >
-        <Icon name="plus" size={18} stroke={2} /> Add an area
+        <Icon name="plus" size={18} stroke={2} /> Add a role
       </button>
       <HatEditor hat={editing} isNew={isNew} onClose={() => setEditing(null)} canDelete={t.hats.length > 1} />
     </div>
@@ -416,7 +416,7 @@ export function PrivacyScreen() {
           <Round icon="trash" tone="riskSolid" size={48} />
           <h1 className="display">Delete your account?</h1>
           <span>
-            This permanently removes {promises} task{promises === 1 ? '' : 's'}, {t.hats.length} area{t.hats.length === 1 ? '' : 's'}, all reviews, and your calendar connection. It can't be undone.
+            This permanently removes {promises} task{promises === 1 ? '' : 's'}, {t.hats.length} role{t.hats.length === 1 ? '' : 's'}, all reviews, and your calendar connection. It can't be undone.
           </span>
         </div>
         <button className="quiet" onClick={exportData}>

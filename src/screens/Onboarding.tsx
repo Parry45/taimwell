@@ -74,7 +74,7 @@ export function PickHats() {
   return (
     <div className="page no-tab gap-16">
       <Steps n={1} />
-      <Head over="Step 1 of 4" title="What do you give your time to?" sub="Each one becomes an area of your life. Pick any, or type your own." />
+      <Head over="Step 1 of 4" title="What do you give your time to?" sub="Each one becomes a role. Pick any, or type your own." />
       <div className="chips">
         {all.map((n) => {
           const on = picked.includes(n);
@@ -93,7 +93,7 @@ export function PickHats() {
           addCustom();
         }}
       >
-        <input className="input fill" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Type your own, e.g. Choir, MSc thesis" aria-label="Add your own area" />
+        <input className="input fill" value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Type your own, e.g. Choir, MSc thesis" aria-label="Add your own role" />
         <button className="btn accent small" disabled={!custom.trim()}>
           Add
         </button>
@@ -132,7 +132,7 @@ export function YourHats() {
   return (
     <div className="page no-tab gap-16">
       <Steps n={2} />
-      <Head over="Step 2 of 4" title="Your areas" sub="The ones you picked. Rename them, set the hours, add more any time." />
+      <Head over="Step 2 of 4" title="Your roles" sub="The ones you picked. Rename them, set the hours, add more any time." />
       <HatList
         hats={t.hats}
         onEdit={(h) => {
@@ -147,7 +147,7 @@ export function YourHats() {
           setEditing(newHat(t.hats.length));
         }}
       >
-        <Icon name="plus" size={18} stroke={2} /> Add an area
+        <Icon name="plus" size={18} stroke={2} /> Add a role
       </button>
       <div className="notice ok row between">
         <span className="strong">Total</span>
@@ -221,7 +221,7 @@ export function HoursEditor({ s, onChange }: { s: Settings; onChange: (p: Partia
           <span className="strong">Ends</span>
           <Stepper value={s.workEnd} suffix=":00" min={s.workStart + 1} max={23} onChange={(n) => onChange({ workEnd: n })} />
         </div>
-        <span className="small muted">Your areas share these hours. If two jobs run at the same time, Taimwell splits the hours between them.</span>
+        <span className="small muted">Your roles share these hours. If two jobs run at the same time, Taimwell splits the hours between them.</span>
         <button className="btn primary block" onClick={() => setDays(false)}>
           Done
         </button>
@@ -284,9 +284,9 @@ export function CalendarPicker({ calendars, hats }: { calendars: CalendarRec[]; 
                       style={{ border: 0, background: 'none', padding: 0, color: 'var(--text2)' }}
                       value={c.hatId || ''}
                       onChange={(e) => setCalendar({ ...c, hatId: e.target.value || null })}
-                      aria-label={`Area for ${c.summary}`}
+                      aria-label={`Role for ${c.summary}`}
                     >
-                      <option value="">Counts for: no area</option>
+                      <option value="">Counts for: no role</option>
                       {hats.map((h) => (
                         <option key={h.id} value={h.id}>
                           Counts for: {h.name}
@@ -446,7 +446,7 @@ export function HoursPage() {
   return (
     <div className="page no-tab gap-16">
       <Back label="Settings" to="/settings" />
-      <Head title="Working hours" sub="When your areas can have your time. They can overlap; Taimwell splits the hours between them." />
+      <Head title="Working hours" sub="When your roles can have your time. They can overlap; Taimwell splits the hours between them." />
       <HoursEditor s={s} onChange={(p) => setS({ ...s, ...p })} />
       <div className="row between small">
         <span className="muted">Available each week</span>

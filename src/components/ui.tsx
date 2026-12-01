@@ -179,7 +179,7 @@ export function Meta({ icon, hat, tone, children }: { icon?: string; hat?: Hat |
 }
 
 export function HatMeta({ hat }: { hat?: Hat | null }) {
-  return <Meta hat={hat || null}>{hat?.name || 'No area'}</Meta>;
+  return <Meta hat={hat || null}>{hat?.name || 'No role'}</Meta>;
 }
 
 export function Notice({ icon = 'info', tone = 'info', children, right, onClick }: { icon?: string; tone?: 'warn' | 'risk' | 'ok' | 'mark' | 'info' | 'ink'; children: ReactNode; right?: ReactNode; onClick?: () => void }) {

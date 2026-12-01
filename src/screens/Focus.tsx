@@ -113,7 +113,7 @@ export default function Focus() {
       <div className="row between">
         <span className="pill glass">
           <span className="dot" style={{ background: hat?.color || '#fff' }} />
-          {hat?.name || 'No area'}
+          {hat?.name || 'No role'}
         </span>
         <button className="icon-btn sm glass" aria-label="Save and leave" onClick={() => finish(false)}>
           <Icon name="x" size={16} />

@@ -194,7 +194,7 @@ export default function Review() {
       )}
       {step === 4 && (
         <>
-          <Head over="Step 4 of 4" title="Shape next week" sub="Hours for each area. Taimwell checks you have the time." />
+          <Head over="Step 4 of 4" title="Shape next week" sub="Hours for each role. Taimwell checks you have the time." />
           <List>
             {t.hats.map((h) => (
               <Li

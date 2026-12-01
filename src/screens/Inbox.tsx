@@ -132,7 +132,7 @@ export default function Inbox() {
                   {[c.forWhom, SOURCE_LABEL[c.source], ago(c.createdAt)].filter(Boolean).join(' · ')}
                 </span>
                 <span className="metas">
-                  {hat ? <HatMeta hat={hat} /> : <Meta icon="tag">Pick an area</Meta>}
+                  {hat ? <HatMeta hat={hat} /> : <Meta icon="tag">Pick a role</Meta>}
                   <Meta icon="clock">{fmtDur(adjusted(c, t.ctx.factor))}</Meta>
                 </span>
               </button>

@@ -50,7 +50,33 @@ export default function Today() {
   const name = (t.settings.name || acct.metaName || '').split(' ')[0];
   const nudgeAt = t.settings.calendarNudgeAt ? new Date(t.settings.calendarNudgeAt).getTime() : 0;
   const showNudge = isGoogleConfigured && !t.calendars.length && !empty && ctx.now.getTime() - nudgeAt > 7 * 86_400_000;
-  const n = Math.max(1, Math.min(3, v.list.length));
+  const n = v.list.length;
+  const UPCOMING_SHOWN = 5;
+
+  const row = (c: Commitment) => {
+            const hat = t.hatById(c.hatId);
+            const r = rk.get(c.id);
+            return (
+              <TaskRow
+                key={c.id}
+                c={c}
+                hat={hat}
+                onCheck={() => check(c)}
+                onClick={() => c.status === 'open' && setOpen(c)}
+                metas={
+                  c.status === 'done' ? (
+                    <Meta icon="check">Done {c.doneAt ? fmtTime(new Date(c.doneAt)) : ''}</Meta>
+                  ) : (
+                    <>
+                      {c.due && <Meta icon="cal">{fmtDue(c.due, ctx.now)}</Meta>}
+                      <Meta icon="clock">{fmtDur(remaining(c, ctx.factor))}</Meta>
+                      {r?.atRisk && <Meta icon="alert" tone="risk">At risk</Meta>}
+                    </>
+                  )
+                }
+              />
+            );
+          };
 
   async function check(c: Commitment) {
     if (c.status === 'done') {
@@ -138,11 +164,21 @@ export default function Today() {
           <span className="bubble" style={{ width: 160, height: 160, right: -30, top: -50 }} />
           <div className="col fill gap-8">
             <span className="display" style={{ fontSize: 27 }}>
-              {n} thing{n === 1 ? '' : 's'}.
-              <br />
-              That's it.
+              {n ? (
+                <>
+                  {n} thing{n === 1 ? '' : 's'}
+                  <br />
+                  today.
+                </>
+              ) : (
+                <>
+                  Nothing due
+                  <br />
+                  today.
+                </>
+              )}
             </span>
-            <span>Then you're free</span>
+            <span>{n ? (v.doneCount ? `${n - v.doneCount} to go, then you're free` : "Then you're free") : `${v.upcoming.length} coming up. Get ahead, or rest.`}</span>
             {onBreak ? (
               <span className="pill ink" style={{ alignSelf: 'flex-start' }}>
                 <Icon name="sun" size={14} stroke={2} color="var(--lime)" /> Break until {fmtTime(breakUntil!)}
@@ -155,12 +191,14 @@ export default function Today() {
               )
             )}
           </div>
-          <div className="col center gap-4">
-            <Ring pct={v.doneCount / n} />
-            <span className="label">
-              {v.doneCount} of {n}
-            </span>
-          </div>
+          {n > 0 && (
+            <div className="col center gap-4">
+              <Ring pct={v.doneCount / n} />
+              <span className="label">
+                {v.doneCount} of {n}
+              </span>
+            </div>
+          )}
         </div>
       )}
 
@@ -202,32 +240,19 @@ export default function Today() {
         </>
       ) : (
         <>
-          {v.list.map((c) => {
-            const hat = t.hatById(c.hatId);
-            const r = rk.get(c.id);
-            return (
-              <TaskRow
-                key={c.id}
-                c={c}
-                hat={hat}
-                onCheck={() => check(c)}
-                onClick={() => c.status === 'open' && setOpen(c)}
-                metas={
-                  c.status === 'done' ? (
-                    <Meta icon="check">Done {c.doneAt ? fmtTime(new Date(c.doneAt)) : ''}</Meta>
-                  ) : (
-                    <>
-                      {c.due && <Meta icon="cal">{fmtDue(c.due, ctx.now)}</Meta>}
-                      <Meta icon="clock">{fmtDur(remaining(c, ctx.factor))}</Meta>
-                      {r?.atRisk && <Meta icon="alert" tone="risk">At risk</Meta>}
-                    </>
-                  )
-                }
-              />
-            );
-          })}
-          {openCount > v.list.filter((c) => c.status === 'open').length && (
-            <span className="small muted">+ {openCount - v.list.filter((c) => c.status === 'open').length} more open this week · see Week</span>
+          {v.list.map(row)}
+          {v.upcoming.length > 0 && (
+            <>
+              <span className="overline" style={{ marginTop: 6 }}>
+                Coming up
+              </span>
+              {v.upcoming.slice(0, UPCOMING_SHOWN).map(row)}
+              {v.upcoming.length > UPCOMING_SHOWN && (
+                <button className="small muted" style={{ alignSelf: 'flex-start' }} onClick={() => nav('/week')}>
+                  + {v.upcoming.length - UPCOMING_SHOWN} more this week · see Week
+                </button>
+              )}
+            </>
           )}
           <button className="row between" onClick={() => nav('/timeline')}>
             <span className="strong c-mark">See today's timeline</span>

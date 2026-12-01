@@ -277,7 +277,10 @@ export function weekSummary(ctx: Ctx, ref?: Date): WeekSummary {
 // ------------------------------------------------------------ today
 
 export interface TodayView {
+  /** everything for today: done today first, then what's due, planned or at risk today (no cap) */
   list: Commitment[];
+  /** open promises that aren't for today, soonest first */
+  upcoming: Commitment[];
   doneCount: number;
   freeMin: number;
   loadMin: number;
@@ -304,15 +307,17 @@ export function todayView(ctx: Ctx, rk: Map<string, Risk>): TodayView {
   const eod = endOfDay(now);
   const doneToday = ctx.commitments.filter((c) => c.status === 'done' && c.doneAt && isSameDay(new Date(c.doneAt), now));
   const open = sortOpen(ctx, rk);
-  const list = [...doneToday.slice(0, 3), ...open].slice(0, Math.max(3, Math.min(doneToday.length, 3)));
   const todays = open.filter(
-    (c) => (c.due && new Date(c.due) < eod) || (c.slot && isSameDay(new Date(c.slot.start), now))
+    (c) => (c.due && new Date(c.due) < eod) || (c.slot && isSameDay(new Date(c.slot.start), now)) || rk.get(c.id)?.atRisk
   );
+  const list = [...doneToday, ...todays];
+  const upcoming = open.filter((c) => !todays.includes(c));
   const loadMin = todays.reduce((a, c) => a + remaining(c, ctx.factor), 0);
   const freeMin = freeBetween(ctx, now, eod);
   return {
     list,
-    doneCount: Math.min(3, doneToday.length),
+    upcoming,
+    doneCount: doneToday.length,
     freeMin,
     loadMin,
     slackMin: freeMin - loadMin,

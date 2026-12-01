@@ -79,7 +79,7 @@ console.log('week', Math.round(ws.committed), Math.round(ws.available), Math.rou
 ok(ws.available > 0, 'week available > 0');
 
 const tv = todayView(ctx, rk);
-ok(tv.list.length <= 3, `today shows ≤3 (${tv.list.length})`);
+ok(tv.list.every((c) => c.status === 'done' || !tv.upcoming.includes(c)), `today and upcoming don't overlap (${tv.list.length} today, ${tv.upcoming.length} upcoming)`);
 const g = giveOptions(ctx);
 console.log(g.map((o) => `${o.action}:${o.c.title}:${o.gain}`));
 ok(g.find((o) => o.c.id === loose.id)?.action === 'move', 'no-due item → move');

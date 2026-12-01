@@ -25,7 +25,7 @@ function load(id: string): TimerState | null {
 const VIBES: [Vibe, string][] = [
   ['rain', 'Rain'],
   ['cafe', 'Café'],
-  ['lofi', 'Lo-fi'],
+  ['brown', 'Brown noise'],
   ['quiet', 'Off']
 ];
 const KINDS = ['Call', 'Boss / colleague', 'Message', 'Family', 'My own mind'];
@@ -109,13 +109,13 @@ export default function Focus() {
   }
 
   return (
-    <div className="page violet no-tab gap-16">
+    <div className="page violet focus no-tab gap-16">
       <div className="row between">
-        <span className="pill glass">
+        <span className="pill outline-light">
           <span className="dot" style={{ background: hat?.color || '#fff' }} />
           {hat?.name || 'No role'}
         </span>
-        <button className="icon-btn sm glass" aria-label="Save and leave" onClick={() => finish(false)}>
+        <button className="icon-btn xs glass" aria-label="Save and leave" onClick={() => finish(false)}>
           <Icon name="x" size={16} />
         </button>
       </div>
@@ -126,7 +126,7 @@ export default function Focus() {
           {over ? '+' : ''}
           {String(mm).padStart(2, '0')}:{String(ss).padStart(2, '0')}
         </span>
-        <span>{running ? (over ? 'Overtime · wrap up when ready' : `of ${plannedLabel} · ends ${fmtTime(endsAt)}`) : `Paused${pausedMin ? ` · ${pausedMin} min` : ''}`}</span>
+        <span className="focus-sub">{running ? (over ? 'Overtime · wrap up when ready' : `of ${plannedLabel} · ends ${fmtTime(endsAt)}`) : `Paused${pausedMin ? ` · ${pausedMin} min` : ''}`}</span>
         {!running && last && (
           <span className="pill glass">
             <Icon name="bolt" size={13} color="var(--lime)" /> {last.label}

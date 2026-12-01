@@ -1,5 +1,5 @@
 // Focus "vibes" generated live with Web Audio — no audio files to download.
-export type Vibe = 'rain' | 'cafe' | 'lofi' | 'quiet';
+export type Vibe = 'rain' | 'cafe' | 'brown' | 'lofi' | 'quiet';
 
 let ctx: AudioContext | null = null;
 let nodes: AudioNode[] = [];
@@ -67,6 +67,12 @@ export function playVibe(v: Vibe) {
     src.buffer = noiseBuffer(c, 'brown');
     lp.frequency.value = 900;
     g.gain.value = 0.35;
+    src.connect(lp).connect(g).connect(out);
+  } else if (v === 'brown') {
+    // deep, steady brown noise
+    src.buffer = noiseBuffer(c, 'brown');
+    lp.frequency.value = 2200;
+    g.gain.value = 0.3;
     src.connect(lp).connect(g).connect(out);
   } else {
     // lo-fi: warm brown noise + a slow, soft chord

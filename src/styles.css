@@ -47,6 +47,15 @@ img { display: block; }
 }
 .page.no-tab { padding-bottom: calc(var(--safe-bottom) + 24px); }
 .page.violet { background: var(--mark); color: #fff; }
+.page.focus {
+  background:
+    radial-gradient(circle at 50% 36%, rgba(67, 56, 202, 0.78) 0, rgba(67, 56, 202, 0.42) 26%, rgba(67, 56, 202, 0) 58%),
+    #0f1621;
+}
+.page.focus .focus-sub { font-size: 15px; }
+.pill.outline-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+.icon-btn.xs { width: 36px; height: 36px; }
+.page.focus .pill.glass { background: rgba(255, 255, 255, 0.12); }
 .page.white { background: var(--surface); }
 .grow { flex: 1; }
 .row { display: flex; align-items: center; gap: 10px; }

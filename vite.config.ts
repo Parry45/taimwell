@@ -32,8 +32,25 @@ export default defineConfig({
         }
       } as any,
       workbox: {
-        navigateFallback: '/index.html',
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}']
+        // Always try the network for pages first, so a new release shows up on the next visit.
+        // The cached copy is only used when there's no signal.
+        navigateFallback: null,
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }: { request: Request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: { cacheName: 'tw-pages', networkTimeoutSeconds: 4 }
+          },
+          {
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/assets/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'tw-assets', expiration: { maxEntries: 60 } }
+          }
+        ]
       }
     })
   ],

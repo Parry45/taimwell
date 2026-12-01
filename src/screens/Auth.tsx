@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { inviteInfo, pendingInvite, rememberInvite } from '../lib/profile';
+import Landing from './Landing';
 import { Avatar, Back, Check, Field, Head, Icon, Li, List, Logo, Notice, Round, Tile } from '../components/ui';
 
 const AFTER_KEY = 'tw_after_auth';
@@ -335,10 +336,20 @@ function Remember() {
   return <Navigate to="/signin" replace />;
 }
 
+function standalone(): boolean {
+  return window.matchMedia?.('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+}
+
+/** Browsers get the homepage; the installed Home Screen app gets the short welcome. */
+function Home() {
+  return standalone() ? <Welcome /> : <Landing />;
+}
+
 export default function SignedOut() {
   return (
     <Routes>
-      <Route path="/" element={<Welcome />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/welcome" element={<Welcome />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/forgot" element={<Forgot />} />

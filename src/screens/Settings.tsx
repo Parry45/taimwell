@@ -44,6 +44,7 @@ export function SettingsHome() {
         <Li lead={<Tile icon="tag" />} title="Roles" value={t.hats.length} chev onClick={() => nav('/settings/hats')} />
         <Li lead={<Tile icon="clock" />} title="Working hours" value={`${weeklyHours(t.settings)}h / wk`} chev onClick={() => nav('/settings/hours')} />
         <Li lead={<Tile icon="cal" />} title="Calendars" value={t.calendars.length ? `${calsOn} on` : 'Connect'} chev onClick={() => nav('/settings/calendars')} />
+        <Li lead={<Tile icon="bell" />} title="Reminders" chev onClick={() => nav('/settings/reminders')} />
         <Li lead={<Tile icon="share" />} title="Share from WhatsApp" value="Set up" chev onClick={() => nav('/settings/whatsapp')} />
       </List>
       <span className="overline" style={{ marginTop: 6 }}>

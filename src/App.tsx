@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { RemindersScreen } from './screens/Reminders';
+import { syncTimeZone } from './lib/push';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from './lib/supabase';
 import { isSupabaseConfigured } from './lib/config';
@@ -59,6 +61,7 @@ function Shell() {
       <Route path="/settings/hats" element={<HatsScreen />} />
       <Route path="/settings/hours" element={<HoursScreen />} />
       <Route path="/settings/calendars" element={<CalendarsScreen />} />
+      <Route path="/settings/reminders" element={<RemindersScreen />} />
       <Route path="/settings/whatsapp" element={<WhatsAppScreen />} />
       <Route path="/settings/invite" element={<InviteScreen />} />
       <Route path="/settings/feedback" element={<FeedbackScreen />} />
@@ -104,6 +107,7 @@ export default function App() {
   const userId = session?.user.id;
   const refreshProfile = useCallback(() => {
     void ensureProfile().then(setProfile);
+    void syncTimeZone().catch(() => {});
   }, []);
 
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { TurnOnRemindersCard, useReminderNudge } from './Reminders';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { saveCommitment, saveSettings, useTaim } from '../lib/hooks';
@@ -49,6 +50,7 @@ export default function Today() {
   const empty = openCount === 0 && v.doneCount === 0;
   const name = (t.settings.name || acct.metaName || '').split(' ')[0];
   const nudgeAt = t.settings.calendarNudgeAt ? new Date(t.settings.calendarNudgeAt).getTime() : 0;
+  const remind = useReminderNudge();
   const showNudge = isGoogleConfigured && !t.calendars.length && !empty && ctx.now.getTime() - nudgeAt > 7 * 86_400_000;
   const n = v.list.length;
   const UPCOMING_SHOWN = 5;
@@ -125,6 +127,8 @@ export default function Today() {
           </button>
         </div>
       )}
+
+      {!showNudge && remind.show && !empty && <TurnOnRemindersCard onDismiss={remind.dismiss} onOn={remind.dismiss} />}
 
       <div className="strip">
         {dots.map(({ date, dot }) => {

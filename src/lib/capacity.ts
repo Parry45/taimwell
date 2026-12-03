@@ -310,7 +310,7 @@ export function todayView(ctx: Ctx, rk: Map<string, Risk>): TodayView {
   const todays = open.filter(
     (c) => (c.due && new Date(c.due) < eod) || (c.slot && isSameDay(new Date(c.slot.start), now)) || rk.get(c.id)?.atRisk
   );
-  const list = [...doneToday, ...todays];
+  const list = [...todays, ...doneToday]; // still to do first, finished ones at the bottom
   const upcoming = open.filter((c) => !todays.includes(c));
   const loadMin = todays.reduce((a, c) => a + remaining(c, ctx.factor), 0);
   const freeMin = freeBetween(ctx, now, eod);

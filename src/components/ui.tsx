@@ -1,4 +1,5 @@
 import { createContext, InputHTMLAttributes, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink, useNavigate } from 'react-router-dom';
 import type { Commitment, Hat, Source } from '../lib/types';
 
@@ -442,7 +443,7 @@ export function TabBar() {
       <span className="tab-label">{label}</span>
     </NavLink>
   );
-  return (
+  return createPortal(
     <nav className="tabbar">
       <div className="navpill">
         {link('/', 'home', 'Today')}
@@ -453,7 +454,8 @@ export function TabBar() {
       <button className="fab" aria-label="Add a task" onClick={() => nav('/capture')}>
         <Icon name="plus" size={26} stroke={2.2} />
       </button>
-    </nav>
+    </nav>,
+    document.body
   );
 }
 

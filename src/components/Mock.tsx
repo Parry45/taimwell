@@ -111,7 +111,6 @@ export function MockToday() {
           <span className="strong fill">1 running late</span>
         </div>
       </div>
-      <MockTask item={c('a', 'Approve vendor invoices', 'j2', true)} metas={<Meta icon="check">Done 11:40</Meta>} />
       <MockTask
         item={c('b', 'Q4 roadmap deck', 'j1')}
         metas={
@@ -130,6 +129,7 @@ export function MockToday() {
           </>
         }
       />
+      <MockTask item={c('a', 'Approve vendor invoices', 'j2', true)} metas={<Meta icon="check">Done 11:40</Meta>} />
       <div className="mock-tabbar">
         <div className="navpill">
           <span className="active">

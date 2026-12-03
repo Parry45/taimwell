@@ -56,3 +56,8 @@ select cron.schedule(
   );
   $$
 );
+
+-- This project grants no table access by default: let the server's own role use what it needs.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.push_subscriptions, public.reminder_log, public.reminder_config to service_role;
+grant select on public.records, public.profiles to service_role;

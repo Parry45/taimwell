@@ -3,7 +3,7 @@
 import { supabase } from './supabase';
 
 export const ADMIN_EMAILS = ['parrybernard007@gmail.com'];
-export const APP_VERSION = '0.5';
+export const APP_VERSION = '0.6';
 const INVITE_KEY = 'tw_invite_code';
 
 export interface Profile {
